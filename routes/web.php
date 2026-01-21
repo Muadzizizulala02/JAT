@@ -20,6 +20,7 @@ Route::middleware('auth')->group(function () {
     // Resume routes
     Route::resource('resumes', ResumeController::class);
     Route::post('resumes/{resume}/analyze', [ResumeController::class, 'analyze'])->name('resumes.analyze');
+    Route::delete('/resumes/{resume}', [ResumeController::class, 'destroy'])->name('resumes.destroy');
 });
 
 require __DIR__.'/auth.php';

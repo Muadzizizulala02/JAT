@@ -44,6 +44,22 @@ class ResumeController extends Controller
         return view('resumes.create');
     }
 
+    public function destroy(Resume $resume)
+{
+    // 1. Delete the physical file from storage
+    // Change 'file_path' to whatever your column name is (e.g., 'path', 'filename')
+    if ($resume->file_path && \Illuminate\Support\Facades\Storage::disk('public')->exists($resume->file_path)) {
+        \Illuminate\Support\Facades\Storage::disk('public')->delete($resume->file_path);
+    }
+
+    // 2. Delete the record from the database
+    $resume->delete();
+
+    // 3. Redirect back with a success message
+    return redirect()->route('resumes.index')
+        ->with('success', 'Resume deleted successfully.');
+}
+
     /**
      * Store a newly uploaded resume.
      */
